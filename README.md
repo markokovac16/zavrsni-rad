@@ -10,7 +10,7 @@ daje samo opće savjete.
 
 | Mapa | Što sadrži |
 | --- | --- |
-| `src/` | priprema podataka, učenje i evaluacija klasifikatora, preporuke o njezi (Python) |
+| `src/` | priprema podataka, učenje i evaluacija klasifikatora, preporuke o njezi, poslužitelj (Python) |
 | `rezultati/` | rezultati pokretanja (JSON) i slike za rad (`rezultati/slike/`) |
 | `web/` | sučelje (Vue + Vite) |
 | `znanje/` | baza činjenica o njezi s izvorima (`cinjenice.json`) |
@@ -178,6 +178,25 @@ bez nje) nasumičnim redom, bez oznaka činjenica i bez izvora. Koja je preporuk
 ljestvici od 1 do 5: točnost, prilagođenost vrsti, stanju i uvjetima te razumljivost (opisi su u obrascu). Analiza je
 zadana prije ocjenjivanja: prosječna ocjena svakog kriterija za inačicu s bazom i bez nje te slaganje dvaju
 ocjenjivača, izraženo kvadratno težinskom Cohenovom kapom za svaki kriterij.
+
+### Poslužitelj
+
+`src/api.py` spaja klasifikator i preporuke. Pri pokretanju učitava glavni model iz koraka 6 te temperaturu i prag
+pouzdanosti iz koraka 7. Fotografija se priprema kao u koraku 1 (zakretanje prema EXIF-u, najviše 384 piksela po duljoj
+stranici, JPEG kakvoće 92), pa poslužitelj za istu sliku daje iste vjerojatnosti kao evaluacija. Jezičnom modelu šalju
+se samo stanje, vrsta, uvjeti uzgoja i činjenice iz baze, ne fotografija. Ako preporuka nije dostupna (nema ključa, greška servisa),
+odgovor ipak sadrži rezultat klasifikacije.
+
+- `GET /api/vrste`: vrste s posebnim činjenicama u bazi, prag i naziv modela
+- `POST /api/analiza` (obrazac): `slika` (najviše 10 MB), po želji `vrsta`, `svjetlo`, `zalijevanje`, `prostorija`
+  i `preporuka` (`false` za samu klasifikaciju); vraća stanje (`zdrava`, `nezdrava` ili `nesigurno`), pouzdanost,
+  vjerojatnost razreda nezdrava i prag te preporuku (tekst, dijelovi i izvori); najviše 10 zahtjeva u minuti s
+  iste adrese
+
+```bash
+uv run uvicorn api:app --app-dir src --port 8000
+curl -F slika=@biljka.jpg -F vrsta=aloja -F "svjetlo=južni prozor" localhost:8000/api/analiza
+```
 
 ### Brojke za tekst rada
 
