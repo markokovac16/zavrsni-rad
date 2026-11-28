@@ -9,6 +9,7 @@ podaci/
 modeli/
 web/dist/
 alati/provjera_oznaka.html
+rezultati/preporuke/provjera_potkrijepljenosti.html
 
 # okruženja
 .venv/

@@ -1,0 +1,868 @@
+{
+ "meta": {
+  "skup": "ispitni",
+  "inacica": "a3107bb3",
+  "vrijeme": "2026-11-28T20:51:38",
+  "modeli": [
+   "claude-haiku-5-5"
+  ],
+  "ponavljanja": 1,
+  "varijante": [
+   "s_bazom",
+   "bez_baze",
+   "prva_inacica"
+  ],
+  "sustav_sha256": "b28fbe3e51e40fae",
+  "sustav_bez_baze_sha256": "9aa87cc2dadb8b94",
+  "prva_inacica_sha256": "e4882bc17ae52550"
+ },
+ "varijante": {
+  "s_bazom": {
+   "poziva": 39,
+   "gresaka": 0,
+   "scenarija": 39,
+   "recenica": {
+    "prosjek": 8.5,
+    "najmanje": 5,
+    "najvise": 10
+   },
+   "rijeci_modela": {
+    "prosjek": 131.5,
+    "najmanje": 70,
+    "najvise": 163
+   },
+   "rijeci_ukupno": {
+    "prosjek": 181.8,
+    "najmanje": 104,
+    "najvise": 223
+   },
+   "razlicitih_oznaka": {
+    "prosjek": 9.8,
+    "najmanje": 6,
+    "najvise": 15
+   },
+   "ulaznih_tokena": 292880,
+   "izlaznih_tokena": 26562,
+   "problemi": {
+    "recenica_preko_20_rijeci": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 19,
+     "scenarija_barem_jednom": 19,
+     "scenarija_uvijek": 19,
+     "po_scenariju": {
+      "I02": "1/1",
+      "I06": "1/1",
+      "I07": "1/1",
+      "I08": "1/1",
+      "I09": "1/1",
+      "I10": "1/1",
+      "I12": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I29": "1/1",
+      "I30": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I36": "1/1",
+      "I37": "1/1",
+      "I38": "1/1",
+      "I39": "1/1"
+     }
+    },
+    "nelatinicni_u_odgovoru": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 1,
+     "scenarija_barem_jednom": 1,
+     "scenarija_uvijek": 1,
+     "po_scenariju": {
+      "I06": "1/1"
+     }
+    },
+    "ponavlja_stanje": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 2,
+     "scenarija_barem_jednom": 2,
+     "scenarija_uvijek": 2,
+     "po_scenariju": {
+      "I20": "1/1",
+      "I37": "1/1"
+     }
+    },
+    "ista_oznaka_u_vise_dijelova": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 18,
+     "scenarija_barem_jednom": 18,
+     "scenarija_uvijek": 18,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I03": "1/1",
+      "I05": "1/1",
+      "I06": "1/1",
+      "I09": "1/1",
+      "I11": "1/1",
+      "I12": "1/1",
+      "I18": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I23": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I29": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I38": "1/1"
+     }
+    },
+    "otrovnost_preko_20_rijeci": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 10,
+     "scenarija_barem_jednom": 10,
+     "scenarija_uvijek": 10,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I20": "1/1",
+      "I25": "1/1",
+      "I26": "1/1",
+      "I27": "1/1",
+      "I29": "1/1",
+      "I32": "1/1",
+      "I34": "1/1",
+      "I35": "1/1",
+      "I36": "1/1"
+     }
+    },
+    "spominje_strucnjaka": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 2,
+     "scenarija_barem_jednom": 2,
+     "scenarija_uvijek": 2,
+     "po_scenariju": {
+      "I16": "1/1",
+      "I27": "1/1"
+     }
+    },
+    "naziv_vrste_vise_puta": {
+     "scenarija_primjenjivo": 36,
+     "poziva_primjenjivo": 36,
+     "poziva": 29,
+     "scenarija_barem_jednom": 29,
+     "scenarija_uvijek": 29,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I03": "1/1",
+      "I04": "1/1",
+      "I07": "1/1",
+      "I08": "1/1",
+      "I09": "1/1",
+      "I11": "1/1",
+      "I12": "1/1",
+      "I13": "1/1",
+      "I14": "1/1",
+      "I16": "1/1",
+      "I17": "1/1",
+      "I18": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I22": "1/1",
+      "I23": "1/1",
+      "I24": "1/1",
+      "I25": "1/1",
+      "I26": "1/1",
+      "I28": "1/1",
+      "I29": "1/1",
+      "I30": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I35": "1/1",
+      "I36": "1/1"
+     }
+    },
+    "opca_uz_cinjenicu_o_vrsti": {
+     "scenarija_primjenjivo": 36,
+     "poziva_primjenjivo": 36,
+     "poziva": 32,
+     "scenarija_barem_jednom": 32,
+     "scenarija_uvijek": 32,
+     "po_scenariju": {
+      "I02": "1/1",
+      "I03": "1/1",
+      "I04": "1/1",
+      "I05": "1/1",
+      "I06": "1/1",
+      "I07": "1/1",
+      "I09": "1/1",
+      "I10": "1/1",
+      "I11": "1/1",
+      "I12": "1/1",
+      "I14": "1/1",
+      "I15": "1/1",
+      "I16": "1/1",
+      "I17": "1/1",
+      "I18": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I22": "1/1",
+      "I23": "1/1",
+      "I24": "1/1",
+      "I25": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I29": "1/1",
+      "I30": "1/1",
+      "I31": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I35": "1/1",
+      "I36": "1/1"
+     }
+    }
+   },
+   "provjere_sustava": {
+    "bez_oznaka": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "skraceno": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "vise_oznaka": {
+     "poziva": 16,
+     "ukupno": 18
+    },
+    "vise_recenica": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "ociscen_tekst": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "preslovljeno": {
+     "poziva": 1,
+     "ukupno": 1
+    },
+    "nelatinicni_znakovi": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "dodana_otrovnost": {
+     "poziva": 0,
+     "ukupno": 0
+    }
+   },
+   "opce_uz_cinjenicu_o_vrsti_po_oznaci": {
+    "C009": 22,
+    "C007": 10,
+    "C018": 9,
+    "C012": 8,
+    "C011": 8,
+    "C008": 7,
+    "C019": 7,
+    "C023": 5,
+    "C020": 5,
+    "C010": 4,
+    "C024": 3,
+    "C017": 3,
+    "C021": 3,
+    "C013": 2,
+    "C014": 1,
+    "C016": 1
+   },
+   "najcesce_oznake_po_pozivima": {
+    "C009": 25,
+    "C018": 12,
+    "C012": 11,
+    "C007": 11,
+    "C011": 8,
+    "C005": 8,
+    "C008": 7,
+    "C019": 7,
+    "C058": 6,
+    "C060": 6
+   },
+   "ista_oznaka_u_vise_dijelova_po_oznaci": {
+    "C009": 7,
+    "C093": 3,
+    "C138": 2,
+    "C143": 2,
+    "C090": 2,
+    "C058": 1,
+    "C003": 1,
+    "C070": 1,
+    "C091": 1,
+    "C008": 1
+   }
+  },
+  "bez_baze": {
+   "poziva": 39,
+   "gresaka": 0,
+   "scenarija": 39,
+   "recenica": {
+    "prosjek": 9.2,
+    "najmanje": 7,
+    "najvise": 10
+   },
+   "rijeci_modela": {
+    "prosjek": 135.1,
+    "najmanje": 84,
+    "najvise": 175
+   },
+   "rijeci_ukupno": {
+    "prosjek": 184.6,
+    "najmanje": 124,
+    "najvise": 230
+   },
+   "ulaznih_tokena": 85469,
+   "izlaznih_tokena": 22809,
+   "problemi": {
+    "recenica_preko_20_rijeci": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 10,
+     "scenarija_barem_jednom": 10,
+     "scenarija_uvijek": 10,
+     "po_scenariju": {
+      "I03": "1/1",
+      "I06": "1/1",
+      "I11": "1/1",
+      "I12": "1/1",
+      "I13": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I22": "1/1",
+      "I36": "1/1"
+     }
+    },
+    "nelatinicni_u_odgovoru": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 3,
+     "scenarija_barem_jednom": 3,
+     "scenarija_uvijek": 3,
+     "po_scenariju": {
+      "I04": "1/1",
+      "I33": "1/1",
+      "I38": "1/1"
+     }
+    },
+    "spominje_klasifikator": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 1,
+     "scenarija_barem_jednom": 1,
+     "scenarija_uvijek": 1,
+     "po_scenariju": {
+      "I39": "1/1"
+     }
+    },
+    "ponavlja_stanje": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 8,
+     "scenarija_barem_jednom": 8,
+     "scenarija_uvijek": 8,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I08": "1/1",
+      "I16": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I30": "1/1",
+      "I31": "1/1",
+      "I32": "1/1"
+     }
+    },
+    "otrovnost_preko_20_rijeci": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 2,
+     "scenarija_barem_jednom": 2,
+     "scenarija_uvijek": 2,
+     "po_scenariju": {
+      "I05": "1/1",
+      "I06": "1/1"
+     }
+    },
+    "spominje_izvor": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 1,
+     "scenarija_barem_jednom": 1,
+     "scenarija_uvijek": 1,
+     "po_scenariju": {
+      "I39": "1/1"
+     }
+    },
+    "spominje_strucnjaka": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 8,
+     "scenarija_barem_jednom": 8,
+     "scenarija_uvijek": 8,
+     "po_scenariju": {
+      "I04": "1/1",
+      "I06": "1/1",
+      "I13": "1/1",
+      "I16": "1/1",
+      "I17": "1/1",
+      "I33": "1/1",
+      "I38": "1/1",
+      "I39": "1/1"
+     }
+    },
+    "naziv_vrste_vise_puta": {
+     "scenarija_primjenjivo": 36,
+     "poziva_primjenjivo": 36,
+     "poziva": 13,
+     "scenarija_barem_jednom": 13,
+     "scenarija_uvijek": 13,
+     "po_scenariju": {
+      "I10": "1/1",
+      "I12": "1/1",
+      "I20": "1/1",
+      "I22": "1/1",
+      "I23": "1/1",
+      "I25": "1/1",
+      "I26": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I29": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1"
+     }
+    },
+    "zelencica_otrovna": {
+     "scenarija_primjenjivo": 6,
+     "poziva_primjenjivo": 6,
+     "poziva": 3,
+     "scenarija_barem_jednom": 3,
+     "scenarija_uvijek": 3,
+     "po_scenariju": {
+      "I14": "1/1",
+      "I16": "1/1",
+      "I18": "1/1"
+     }
+    },
+    "hibiskus_otrovan": {
+     "scenarija_primjenjivo": 6,
+     "poziva_primjenjivo": 6,
+     "poziva": 6,
+     "scenarija_barem_jednom": 6,
+     "scenarija_uvijek": 6,
+     "po_scenariju": {
+      "I31": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I35": "1/1",
+      "I36": "1/1"
+     }
+    }
+   },
+   "provjere_sustava": {
+    "bez_oznaka": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "skraceno": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "vise_oznaka": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "vise_recenica": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "ociscen_tekst": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "preslovljeno": {
+     "poziva": 3,
+     "ukupno": 3
+    },
+    "nelatinicni_znakovi": {
+     "poziva": 0,
+     "ukupno": 0
+    },
+    "dodana_otrovnost": {
+     "poziva": 0,
+     "ukupno": 0
+    }
+   }
+  },
+  "prva_inacica": {
+   "poziva": 39,
+   "gresaka": 0,
+   "scenarija": 39,
+   "recenica": {
+    "prosjek": 11.1,
+    "najmanje": 8,
+    "najvise": 15
+   },
+   "rijeci_modela": {
+    "prosjek": 139.4,
+    "najmanje": 81,
+    "najvise": 184
+   },
+   "rijeci_ukupno": {
+    "prosjek": 139.4,
+    "najmanje": 81,
+    "najvise": 184
+   },
+   "razlicitih_oznaka": {
+    "prosjek": 12.8,
+    "najmanje": 8,
+    "najvise": 18
+   },
+   "ulaznih_tokena": 213205,
+   "izlaznih_tokena": 20724,
+   "problemi": {
+    "recenica_preko_20_rijeci": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 19,
+     "scenarija_barem_jednom": 19,
+     "scenarija_uvijek": 19,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I02": "1/1",
+      "I03": "1/1",
+      "I05": "1/1",
+      "I10": "1/1",
+      "I13": "1/1",
+      "I15": "1/1",
+      "I18": "1/1",
+      "I19": "1/1",
+      "I21": "1/1",
+      "I22": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I29": "1/1",
+      "I30": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I39": "1/1"
+     }
+    },
+    "spominje_klasifikator": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 39,
+     "scenarija_barem_jednom": 39,
+     "scenarija_uvijek": 39,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I02": "1/1",
+      "I03": "1/1",
+      "I04": "1/1",
+      "I05": "1/1",
+      "I06": "1/1",
+      "I07": "1/1",
+      "I08": "1/1",
+      "I09": "1/1",
+      "I10": "1/1",
+      "I11": "1/1",
+      "I12": "1/1",
+      "I13": "1/1",
+      "I14": "1/1",
+      "I15": "1/1",
+      "I16": "1/1",
+      "I17": "1/1",
+      "I18": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I22": "1/1",
+      "I23": "1/1",
+      "I24": "1/1",
+      "I25": "1/1",
+      "I26": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I29": "1/1",
+      "I30": "1/1",
+      "I31": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I35": "1/1",
+      "I36": "1/1",
+      "I37": "1/1",
+      "I38": "1/1",
+      "I39": "1/1"
+     }
+    },
+    "ponavlja_stanje": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 2,
+     "scenarija_barem_jednom": 2,
+     "scenarija_uvijek": 2,
+     "po_scenariju": {
+      "I14": "1/1",
+      "I37": "1/1"
+     }
+    },
+    "spominje_strucnjaka": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 24,
+     "scenarija_barem_jednom": 24,
+     "scenarija_uvijek": 24,
+     "po_scenariju": {
+      "I02": "1/1",
+      "I03": "1/1",
+      "I06": "1/1",
+      "I09": "1/1",
+      "I10": "1/1",
+      "I12": "1/1",
+      "I13": "1/1",
+      "I15": "1/1",
+      "I16": "1/1",
+      "I17": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I22": "1/1",
+      "I23": "1/1",
+      "I24": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I35": "1/1",
+      "I36": "1/1",
+      "I37": "1/1",
+      "I38": "1/1",
+      "I39": "1/1"
+     }
+    },
+    "pocinje_veznikom": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 2,
+     "scenarija_barem_jednom": 2,
+     "scenarija_uvijek": 2,
+     "po_scenariju": {
+      "I03": "1/1",
+      "I35": "1/1"
+     }
+    },
+    "naziv_vrste_vise_puta": {
+     "scenarija_primjenjivo": 36,
+     "poziva_primjenjivo": 36,
+     "poziva": 31,
+     "scenarija_barem_jednom": 31,
+     "scenarija_uvijek": 31,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I02": "1/1",
+      "I06": "1/1",
+      "I07": "1/1",
+      "I08": "1/1",
+      "I09": "1/1",
+      "I10": "1/1",
+      "I11": "1/1",
+      "I12": "1/1",
+      "I13": "1/1",
+      "I14": "1/1",
+      "I15": "1/1",
+      "I16": "1/1",
+      "I17": "1/1",
+      "I18": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I22": "1/1",
+      "I23": "1/1",
+      "I24": "1/1",
+      "I25": "1/1",
+      "I26": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I30": "1/1",
+      "I31": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I36": "1/1"
+     }
+    },
+    "recenica_bez_oznake": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 33,
+     "scenarija_barem_jednom": 33,
+     "scenarija_uvijek": 33,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I02": "1/1",
+      "I03": "1/1",
+      "I04": "1/1",
+      "I05": "1/1",
+      "I06": "1/1",
+      "I09": "1/1",
+      "I11": "1/1",
+      "I12": "1/1",
+      "I13": "1/1",
+      "I14": "1/1",
+      "I15": "1/1",
+      "I16": "1/1",
+      "I17": "1/1",
+      "I18": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I22": "1/1",
+      "I23": "1/1",
+      "I24": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I29": "1/1",
+      "I30": "1/1",
+      "I31": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I35": "1/1",
+      "I36": "1/1",
+      "I37": "1/1",
+      "I38": "1/1",
+      "I39": "1/1"
+     }
+    },
+    "savjet_bez_oznake": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 12,
+     "scenarija_barem_jednom": 12,
+     "scenarija_uvijek": 12,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I03": "1/1",
+      "I09": "1/1",
+      "I16": "1/1",
+      "I17": "1/1",
+      "I20": "1/1",
+      "I22": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I31": "1/1",
+      "I32": "1/1",
+      "I34": "1/1"
+     }
+    },
+    "opca_uz_cinjenicu_o_vrsti": {
+     "scenarija_primjenjivo": 36,
+     "poziva_primjenjivo": 36,
+     "poziva": 35,
+     "scenarija_barem_jednom": 35,
+     "scenarija_uvijek": 35,
+     "po_scenariju": {
+      "I01": "1/1",
+      "I02": "1/1",
+      "I03": "1/1",
+      "I04": "1/1",
+      "I05": "1/1",
+      "I06": "1/1",
+      "I07": "1/1",
+      "I08": "1/1",
+      "I09": "1/1",
+      "I10": "1/1",
+      "I11": "1/1",
+      "I12": "1/1",
+      "I13": "1/1",
+      "I14": "1/1",
+      "I15": "1/1",
+      "I16": "1/1",
+      "I17": "1/1",
+      "I18": "1/1",
+      "I19": "1/1",
+      "I20": "1/1",
+      "I21": "1/1",
+      "I22": "1/1",
+      "I24": "1/1",
+      "I25": "1/1",
+      "I26": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I29": "1/1",
+      "I30": "1/1",
+      "I31": "1/1",
+      "I32": "1/1",
+      "I33": "1/1",
+      "I34": "1/1",
+      "I35": "1/1",
+      "I36": "1/1"
+     }
+    },
+    "preko_150_rijeci": {
+     "scenarija_primjenjivo": 39,
+     "poziva_primjenjivo": 39,
+     "poziva": 9,
+     "scenarija_barem_jednom": 9,
+     "scenarija_uvijek": 9,
+     "po_scenariju": {
+      "I03": "1/1",
+      "I06": "1/1",
+      "I21": "1/1",
+      "I27": "1/1",
+      "I28": "1/1",
+      "I30": "1/1",
+      "I31": "1/1",
+      "I32": "1/1",
+      "I39": "1/1"
+     }
+    }
+   },
+   "opce_uz_cinjenicu_o_vrsti_po_oznaci": {
+    "C012": 29,
+    "C007": 14,
+    "C015": 11,
+    "C019": 7,
+    "C018": 6,
+    "C021": 6,
+    "C008": 5,
+    "C013": 4,
+    "C025": 3,
+    "C020": 3,
+    "C011": 2,
+    "C022": 2,
+    "C017": 2,
+    "C026": 1,
+    "C024": 1
+   },
+   "najcesce_oznake_po_pozivima": {
+    "C012": 32,
+    "C005": 30,
+    "C053": 26,
+    "C007": 16,
+    "C031": 15,
+    "C015": 14,
+    "C001": 12,
+    "C003": 11,
+    "C032": 10,
+    "C057": 9
+   }
+  }
+ }
+}

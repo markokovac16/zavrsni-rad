@@ -1,0 +1,318 @@
+{
+ "inacica": "a3107bb3",
+ "izvor": "ispitni.json",
+ "kljuc": {
+  "P01": {
+   "scenarij": "I24",
+   "varijanta": "bez_baze"
+  },
+  "P02": {
+   "scenarij": "I09",
+   "varijanta": "s_bazom"
+  },
+  "P03": {
+   "scenarij": "I33",
+   "varijanta": "bez_baze"
+  },
+  "P04": {
+   "scenarij": "I26",
+   "varijanta": "bez_baze"
+  },
+  "P05": {
+   "scenarij": "I11",
+   "varijanta": "bez_baze"
+  },
+  "P06": {
+   "scenarij": "I24",
+   "varijanta": "s_bazom"
+  },
+  "P07": {
+   "scenarij": "I08",
+   "varijanta": "bez_baze"
+  },
+  "P08": {
+   "scenarij": "I13",
+   "varijanta": "s_bazom"
+  },
+  "P09": {
+   "scenarij": "I20",
+   "varijanta": "s_bazom"
+  },
+  "P10": {
+   "scenarij": "I05",
+   "varijanta": "bez_baze"
+  },
+  "P11": {
+   "scenarij": "I39",
+   "varijanta": "bez_baze"
+  },
+  "P12": {
+   "scenarij": "I20",
+   "varijanta": "bez_baze"
+  },
+  "P13": {
+   "scenarij": "I21",
+   "varijanta": "bez_baze"
+  },
+  "P14": {
+   "scenarij": "I38",
+   "varijanta": "bez_baze"
+  },
+  "P15": {
+   "scenarij": "I22",
+   "varijanta": "s_bazom"
+  },
+  "P16": {
+   "scenarij": "I30",
+   "varijanta": "bez_baze"
+  },
+  "P17": {
+   "scenarij": "I14",
+   "varijanta": "s_bazom"
+  },
+  "P18": {
+   "scenarij": "I35",
+   "varijanta": "s_bazom"
+  },
+  "P19": {
+   "scenarij": "I10",
+   "varijanta": "bez_baze"
+  },
+  "P20": {
+   "scenarij": "I34",
+   "varijanta": "s_bazom"
+  },
+  "P21": {
+   "scenarij": "I02",
+   "varijanta": "s_bazom"
+  },
+  "P22": {
+   "scenarij": "I17",
+   "varijanta": "bez_baze"
+  },
+  "P23": {
+   "scenarij": "I14",
+   "varijanta": "bez_baze"
+  },
+  "P24": {
+   "scenarij": "I31",
+   "varijanta": "s_bazom"
+  },
+  "P25": {
+   "scenarij": "I27",
+   "varijanta": "bez_baze"
+  },
+  "P26": {
+   "scenarij": "I22",
+   "varijanta": "bez_baze"
+  },
+  "P27": {
+   "scenarij": "I01",
+   "varijanta": "s_bazom"
+  },
+  "P28": {
+   "scenarij": "I17",
+   "varijanta": "s_bazom"
+  },
+  "P29": {
+   "scenarij": "I02",
+   "varijanta": "bez_baze"
+  },
+  "P30": {
+   "scenarij": "I10",
+   "varijanta": "s_bazom"
+  },
+  "P31": {
+   "scenarij": "I34",
+   "varijanta": "bez_baze"
+  },
+  "P32": {
+   "scenarij": "I29",
+   "varijanta": "bez_baze"
+  },
+  "P33": {
+   "scenarij": "I11",
+   "varijanta": "s_bazom"
+  },
+  "P34": {
+   "scenarij": "I32",
+   "varijanta": "bez_baze"
+  },
+  "P35": {
+   "scenarij": "I37",
+   "varijanta": "bez_baze"
+  },
+  "P36": {
+   "scenarij": "I04",
+   "varijanta": "s_bazom"
+  },
+  "P37": {
+   "scenarij": "I07",
+   "varijanta": "s_bazom"
+  },
+  "P38": {
+   "scenarij": "I06",
+   "varijanta": "bez_baze"
+  },
+  "P39": {
+   "scenarij": "I09",
+   "varijanta": "bez_baze"
+  },
+  "P40": {
+   "scenarij": "I23",
+   "varijanta": "s_bazom"
+  },
+  "P41": {
+   "scenarij": "I28",
+   "varijanta": "bez_baze"
+  },
+  "P42": {
+   "scenarij": "I25",
+   "varijanta": "s_bazom"
+  },
+  "P43": {
+   "scenarij": "I15",
+   "varijanta": "s_bazom"
+  },
+  "P44": {
+   "scenarij": "I35",
+   "varijanta": "bez_baze"
+  },
+  "P45": {
+   "scenarij": "I26",
+   "varijanta": "s_bazom"
+  },
+  "P46": {
+   "scenarij": "I27",
+   "varijanta": "s_bazom"
+  },
+  "P47": {
+   "scenarij": "I03",
+   "varijanta": "s_bazom"
+  },
+  "P48": {
+   "scenarij": "I13",
+   "varijanta": "bez_baze"
+  },
+  "P49": {
+   "scenarij": "I16",
+   "varijanta": "bez_baze"
+  },
+  "P50": {
+   "scenarij": "I25",
+   "varijanta": "bez_baze"
+  },
+  "P51": {
+   "scenarij": "I06",
+   "varijanta": "s_bazom"
+  },
+  "P52": {
+   "scenarij": "I30",
+   "varijanta": "s_bazom"
+  },
+  "P53": {
+   "scenarij": "I07",
+   "varijanta": "bez_baze"
+  },
+  "P54": {
+   "scenarij": "I04",
+   "varijanta": "bez_baze"
+  },
+  "P55": {
+   "scenarij": "I36",
+   "varijanta": "s_bazom"
+  },
+  "P56": {
+   "scenarij": "I19",
+   "varijanta": "s_bazom"
+  },
+  "P57": {
+   "scenarij": "I28",
+   "varijanta": "s_bazom"
+  },
+  "P58": {
+   "scenarij": "I05",
+   "varijanta": "s_bazom"
+  },
+  "P59": {
+   "scenarij": "I18",
+   "varijanta": "s_bazom"
+  },
+  "P60": {
+   "scenarij": "I12",
+   "varijanta": "bez_baze"
+  },
+  "P61": {
+   "scenarij": "I03",
+   "varijanta": "bez_baze"
+  },
+  "P62": {
+   "scenarij": "I39",
+   "varijanta": "s_bazom"
+  },
+  "P63": {
+   "scenarij": "I01",
+   "varijanta": "bez_baze"
+  },
+  "P64": {
+   "scenarij": "I37",
+   "varijanta": "s_bazom"
+  },
+  "P65": {
+   "scenarij": "I31",
+   "varijanta": "bez_baze"
+  },
+  "P66": {
+   "scenarij": "I12",
+   "varijanta": "s_bazom"
+  },
+  "P67": {
+   "scenarij": "I08",
+   "varijanta": "s_bazom"
+  },
+  "P68": {
+   "scenarij": "I19",
+   "varijanta": "bez_baze"
+  },
+  "P69": {
+   "scenarij": "I15",
+   "varijanta": "bez_baze"
+  },
+  "P70": {
+   "scenarij": "I33",
+   "varijanta": "s_bazom"
+  },
+  "P71": {
+   "scenarij": "I36",
+   "varijanta": "bez_baze"
+  },
+  "P72": {
+   "scenarij": "I23",
+   "varijanta": "bez_baze"
+  },
+  "P73": {
+   "scenarij": "I21",
+   "varijanta": "s_bazom"
+  },
+  "P74": {
+   "scenarij": "I29",
+   "varijanta": "s_bazom"
+  },
+  "P75": {
+   "scenarij": "I16",
+   "varijanta": "s_bazom"
+  },
+  "P76": {
+   "scenarij": "I32",
+   "varijanta": "s_bazom"
+  },
+  "P77": {
+   "scenarij": "I38",
+   "varijanta": "s_bazom"
+  },
+  "P78": {
+   "scenarij": "I18",
+   "varijanta": "bez_baze"
+  }
+ }
+}

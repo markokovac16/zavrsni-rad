@@ -14,7 +14,7 @@ daje samo opće savjete.
 | `rezultati/` | rezultati pokretanja (JSON) i slike za rad (`rezultati/slike/`) |
 | `web/` | sučelje (Vue + Vite) |
 | `znanje/` | baza činjenica o njezi s izvorima (`cinjenice.json`) |
-| `alati/` | alat za ručnu provjeru oznaka fotografija |
+| `alati/` | alat za ručnu provjeru oznaka fotografija i predložak obrasca za ocjenu preporuka (`ocjena_preporuka.predlozak.html`) |
 | `oznake/` | slabe oznake stvarnih fotografija (prijedlozi jezičnog modela) i ručno provjerene oznake |
 
 ## Pokretanje sučelja
@@ -169,7 +169,15 @@ uv run src/k10_evaluacija_preporuka.py                 # razvojni scenariji, sva
 uv run src/k10_evaluacija_preporuka.py --ispitni       # ispitni scenariji, jednom
 uv run src/k10_evaluacija_preporuka.py --samo-pokazatelji razvojni_<inačica>.json   # bez novih poziva
 uv run src/k10_evaluacija_preporuka.py --dopuni razvojni_<inačica>.json            # ponovi samo neuspjele pozive
+uv run src/k10_evaluacija_preporuka.py --obrazac       # slijepi obrazac za ocjenjivače iz ispitni.json
 ```
+
+Ocjenjivači dobivaju `rezultati/preporuke/ocjenjivanje/obrazac.html`: 78 ispitnih preporuka (39 scenarija, s bazom i
+bez nje) nasumičnim redom, bez oznaka činjenica i bez izvora. Koja je preporuka iz koje inačice, zapisano je u
+`kljuc.json`, koji se ne otvara dok ocjenjivanje nije gotovo. Svaka se preporuka ocjenjuje po trima kriterijima na
+ljestvici od 1 do 5: točnost, prilagođenost vrsti, stanju i uvjetima te razumljivost (opisi su u obrascu). Analiza je
+zadana prije ocjenjivanja: prosječna ocjena svakog kriterija za inačicu s bazom i bez nje te slaganje dvaju
+ocjenjivača, izraženo kvadratno težinskom Cohenovom kapom za svaki kriterij.
 
 ### Brojke za tekst rada
 

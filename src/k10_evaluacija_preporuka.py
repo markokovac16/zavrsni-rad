@@ -3,6 +3,8 @@ import argparse
 import csv
 import hashlib
 import json
+import os
+import random
 import re
 import statistics as st
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +19,8 @@ import preporuke_tekst as T
 
 IZLAZ = c.REZULTATI / "preporuke"
 VARIJANTE = ["s_bazom", "bez_baze", "prva_inacica"]
+OCJENJIVANE = ["s_bazom", "bez_baze"]
+OCJENJIVANJE = IZLAZ / "ocjenjivanje"
 PONAVLJANJA = 3
 DRETVE = 6
 POUZDANOST = {"zdrava": 0.93, "nezdrava": 0.91, "nesigurno": 0.62}
@@ -129,8 +133,15 @@ def inacica():
     for put in [P.ZNANJE / "sustav.md", P.ZNANJE / "sustav_bez_baze.md", P.ZNANJE / "predlosci.json",
                 P.ZNANJE / "cinjenice.json", c.KORIJEN / "src" / "preporuke.py", c.KORIJEN / "src" / "preporuke_tekst.py"]:
         h.update(put.read_bytes())
-    h.update(json.dumps([razvojni(), ispitni(), P.ucitaj_env()[1]], ensure_ascii=False, sort_keys=True).encode())
+    h.update(json.dumps([razvojni(), ispitni(), model()], ensure_ascii=False, sort_keys=True).encode())
     return h.hexdigest()[:8]
+
+
+def model():
+    try:
+        return P.ucitaj_env()[1]
+    except KeyError:
+        return os.environ.get("CLAUDE_MODEL", P.ZADANI_MODEL)
 
 
 def dostupne(varijanta, vrsta, cinjenice):
@@ -375,6 +386,40 @@ def obrazac_potkrijepljenosti(pozivi, scenariji, po_id, put, prepisi):
     return len(retci)
 
 
+def obrazac_ocjenjivaca(put):
+    podaci = json.loads(put.read_text(encoding="utf-8"))
+    if podaci["meta"]["skup"] != "ispitni":
+        raise SystemExit("obrazac za ocjenjivače nastaje samo iz ispitnih scenarija")
+    pozivi = [p for p in podaci["pozivi"] if p["varijanta"] in OCJENJIVANE]
+    if any("greska" in p for p in pozivi):
+        raise SystemExit("neuspjeli pozivi: prvo --dopuni")
+    kljuc_put = OCJENJIVANJE / "kljuc.json"
+    if kljuc_put.exists():
+        raise SystemExit(f"{kljuc_put} već postoji: obrazac se ne slaže ponovno")
+    sc_po_id = {sc["id"]: sc for sc in podaci["scenariji"]}
+    stavke = []
+    for p in pozivi:
+        sc = sc_po_id[p["scenarij"]]
+        dijelovi = [dict(naslov=d["naslov"], recenice=[r["tekst"] for r in p["dijelovi"][d["kljuc"]]])
+                    for d in P.PREDLOSCI["dijelovi"] if p["dijelovi"].get(d["kljuc"])]
+        stavke.append((dict(vrsta=sc["vrsta"], uvjeti=sc["uvjeti"], dijelovi=dijelovi),
+                       dict(scenarij=sc["id"], varijanta=p["varijanta"])))
+    random.SystemRandom().shuffle(stavke)
+    popis, kljuc = [], {}
+    for i, (javno, tajno) in enumerate(stavke):
+        id_ = f"P{i + 1:02d}"
+        popis.append(dict(id=id_, **javno))
+        kljuc[id_] = tajno
+    javno = json.dumps(popis, ensure_ascii=False)
+    if re.search(r"\bC\d{3}\b", javno):
+        raise SystemExit("oznaka činjenice u tekstu obrasca")
+    OCJENJIVANJE.mkdir(parents=True, exist_ok=True)
+    predlozak = (c.KORIJEN / "alati" / "ocjena_preporuka.predlozak.html").read_text(encoding="utf-8")
+    (OCJENJIVANJE / "obrazac.html").write_text(predlozak.replace("/*POPIS*/[]", javno), encoding="utf-8")
+    spremi(kljuc_put, dict(inacica=podaci["meta"]["inacica"], izvor=put.name, kljuc=kljuc))
+    print(f"{len(popis)} preporuka: {OCJENJIVANJE / 'obrazac.html'}; ključ u {kljuc_put.name} (ne otvarati prije ocjenjivanja)")
+
+
 def spremi(put, podaci):
     put.write_text(json.dumps(podaci, indent=1, ensure_ascii=False), encoding="utf-8")
 
@@ -389,7 +434,10 @@ def main():
     a.add_argument("--izlaz", default=str(IZLAZ))
     a.add_argument("--samo-pokazatelji")
     a.add_argument("--dopuni")
+    a.add_argument("--obrazac", action="store_true")
     a = a.parse_args()
+    if a.obrazac:
+        return obrazac_ocjenjivaca(IZLAZ / "ispitni.json")
     tekstovi = [{t for sc in skup() for t in sc["uvjeti"].values() if t} for skup in (razvojni, ispitni)]
     if tekstovi[0] & tekstovi[1]:
         raise SystemExit(f"isti tekst uvjeta u razvojnim i ispitnim scenarijima: {tekstovi[0] & tekstovi[1]}")

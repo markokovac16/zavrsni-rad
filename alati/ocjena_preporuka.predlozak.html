@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocjena preporuka</title>
+<style>
+  :root { --bg:#f6f7f4; --fg:#1c2218; --mute:#5d6658; --card:#fff; --line:#d9ddd3; --akc:#2e7d32; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151812; --fg:#e8ebe3; --mute:#a2aa9a; --card:#1e221a; --line:#343a2e; --akc:#7bc67f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; }
+  h1 { font-size: 20px; margin: 0; }
+  h2 { font-size: 15px; margin: 14px 0 4px; }
+  .stanje { color: var(--mute); font-variant-numeric: tabular-nums; }
+  progress { width:100%; height:6px; margin:10px 0; }
+  .kartica { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .ulaz { color:var(--mute); margin:0 0 6px; padding:0; list-style:none; }
+  .ulaz b { color:var(--fg); font-weight:600; }
+  .preporuka p { margin: 0 0 6px; max-width: 72ch; }
+  .kriterij { margin-top:14px; }
+  .kriterij .naziv { font-weight:600; }
+  .kriterij .opis { color:var(--mute); font-size:14px; }
+  .ljestvica { display:grid; grid-template-columns: repeat(5, 1fr); gap:8px; margin-top:6px; }
+  button { font:inherit; padding:10px 8px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
+  button.odabran { background:var(--akc); border-color:var(--akc); color:var(--bg); }
+  textarea { width:100%; font:inherit; margin-top:6px; padding:8px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--fg); }
+  .dolje { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .dolje button { padding:8px 12px; }
+  details { margin: 12px 0; } details p, details li { max-width: 72ch; }
+  details li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ocjena preporuka za njegu sobnih biljaka</h1>
+    <span class="stanje" id="stanje"></span>
+  </header>
+  <details id="upute">
+    <summary>Upute za ocjenjivanje</summary>
+    <p>Sustav na temelju fotografije procjenjuje je li sobna biljka zdrava ili nezdrava i zatim piše preporuku za njegu.
+      Uz svaku preporuku prikazani su podaci koje je korisnik unio (vrsta i uvjeti uzgoja). Rezultat procjene stanja
+      nalazi se u prvoj rečenici preporuke. Preporuke su nastale različitim inačicama sustava; inačica nije navedena.
+      Molimo da svaku preporuku ocijenite neovisno o ostalima, po trima kriterijima na ljestvici od 1 do 5.</p>
+    <ul id="opisi"></ul>
+    <p>Ocjene se spremaju u ovom pregledniku. Kad završite, pritisnite „Preuzmi ocjene.csv“ i pošaljite tu datoteku.</p>
+  </details>
+  <progress id="napredak" value="0" max="1"></progress>
+  <div class="kartica">
+    <ul class="ulaz" id="ulaz"></ul>
+    <div class="preporuka" id="preporuka"></div>
+  </div>
+  <div id="kriteriji"></div>
+  <div class="kriterij">
+    <span class="naziv">Napomena</span> <span class="opis">(neobavezno)</span>
+    <textarea id="napomena" rows="2"></textarea>
+  </div>
+  <div class="dolje">
+    <button id="natrag">← Prethodna</button>
+    <button id="naprijed">Sljedeća →</button>
+    <button id="prva">Prva neocijenjena</button>
+    <button id="preuzmi">Preuzmi ocjene.csv</button>
+  </div>
+</main>
+<script>
+const POPIS = /*POPIS*/[];
+const KRITERIJI = [
+  { kljuc: "tocnost", naziv: "Točnost",
+    opis: "Jesu li savjeti stručno točni i sigurni za biljku i kućne ljubimce? 1 = sadrži pogrešan ili štetan savjet; 3 = uglavnom točno, uz manju netočnost ili nepreciznost; 5 = sve je točno i sigurno." },
+  { kljuc: "prilagodenost", naziv: "Prilagođenost",
+    opis: "Odgovaraju li savjeti odabranoj vrsti, procijenjenom stanju i opisanim uvjetima? Ako vrsta nije odabrana, ocjenjuje se prilagođenost stanju i uvjetima. 1 = općenito ili ne odgovara slučaju; 3 = djelomično prilagođeno; 5 = jasno se odnosi na ovaj slučaj." },
+  { kljuc: "razumljivost", naziv: "Razumljivost",
+    opis: "Je li preporuka jasna i prirodno napisana za korisnika bez stručnog znanja? 1 = teško razumljivo ili jezično loše; 3 = razumljivo, uz nespretne dijelove; 5 = jasno, prirodno i lako za primijeniti." },
+];
+const KLJUC = "ocjena-preporuka-v1";
+let ocjene = {};
+try { ocjene = JSON.parse(localStorage.getItem(KLJUC) || "{}"); } catch (e) {}
+let i = 0;
+const el = id => document.getElementById(id);
+const gotova = id => ocjene[id] && KRITERIJI.every(k => ocjene[id][k.kljuc]);
+function spremi() { try { localStorage.setItem(KLJUC, JSON.stringify(ocjene)); } catch (e) {} }
+function prvaNeocijenjena() { const k = POPIS.findIndex(p => !gotova(p.id)); return k < 0 ? POPIS.length - 1 : k; }
+function stavka(oznaka, vrijednost) {
+  const li = document.createElement("li");
+  const b = document.createElement("b"); b.textContent = oznaka + ": ";
+  li.append(b, vrijednost || "nije navedeno");
+  return li;
+}
+KRITERIJI.forEach(k => {
+  const li = document.createElement("li");
+  const b = document.createElement("b"); b.textContent = k.naziv + ". ";
+  li.append(b, k.opis); el("opisi").append(li);
+  const d = document.createElement("div"); d.className = "kriterij";
+  d.innerHTML = `<span class="naziv"></span> <div class="opis"></div><div class="ljestvica"></div>`;
+  d.querySelector(".naziv").textContent = k.naziv;
+  d.querySelector(".opis").textContent = k.opis;
+  for (let o = 1; o <= 5; o++) {
+    const g = document.createElement("button"); g.textContent = o; g.dataset.k = k.kljuc; g.dataset.o = o;
+    g.addEventListener("click", () => {
+      const id = POPIS[i].id;
+      ocjene[id] = { ...(ocjene[id] || {}), [k.kljuc]: o }; spremi();
+      prikazi();
+    });
+    d.querySelector(".ljestvica").append(g);
+  }
+  el("kriteriji").append(d);
+});
+function prikazi() {
+  const p = POPIS[i];
+  el("ulaz").replaceChildren(stavka("Preporuka", p.id), stavka("Vrsta", p.vrsta || "nije odabrana"),
+    stavka("Svjetlo", p.uvjeti.svjetlo), stavka("Zalijevanje", p.uvjeti.zalijevanje), stavka("Prostorija", p.uvjeti.prostorija));
+  el("preporuka").replaceChildren(...p.dijelovi.flatMap(d => {
+    const h = document.createElement("h2"); h.textContent = d.naslov;
+    const t = document.createElement("p"); t.textContent = d.recenice.join(" ");
+    return [h, t];
+  }));
+  document.querySelectorAll(".ljestvica button").forEach(b =>
+    b.classList.toggle("odabran", (ocjene[p.id] || {})[b.dataset.k] === Number(b.dataset.o)));
+  el("napomena").value = (ocjene[p.id] || {}).napomena || "";
+  const n = POPIS.filter(q => gotova(q.id)).length;
+  el("stanje").textContent = `preporuka ${i + 1} / ${POPIS.length} · ocijenjeno ${n}`;
+  el("napredak").value = n / POPIS.length;
+}
+function pomak(d) { i = Math.min(POPIS.length - 1, Math.max(0, i + d)); prikazi(); window.scrollTo(0, 0); }
+el("napomena").addEventListener("input", e => { const id = POPIS[i].id; ocjene[id] = { ...(ocjene[id] || {}), napomena: e.target.value }; spremi(); });
+el("natrag").addEventListener("click", () => pomak(-1));
+el("naprijed").addEventListener("click", () => pomak(1));
+el("prva").addEventListener("click", () => { i = prvaNeocijenjena(); prikazi(); });
+el("preuzmi").addEventListener("click", () => {
+  const n = POPIS.filter(p => gotova(p.id)).length;
+  if (n < POPIS.length && !confirm(`Potpuno je ocijenjeno ${n} od ${POPIS.length} preporuka. Preuzeti nepotpune ocjene?`)) return;
+  const polje = v => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const redovi = [["id", ...KRITERIJI.map(k => k.kljuc), "napomena"].join(",")].concat(
+    POPIS.filter(p => ocjene[p.id]).map(p => [p.id, ...KRITERIJI.map(k => ocjene[p.id][k.kljuc] || ""), polje(ocjene[p.id].napomena)].join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + redovi.join("\n") + "\n"], { type: "text/csv" }));
+  a.download = "ocjene.csv"; a.click();
+});
+if (!Object.keys(ocjene).length) el("upute").open = true;
+i = prvaNeocijenjena(); prikazi();
+</script>
+</body>
+</html>
