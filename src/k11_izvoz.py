@@ -14,7 +14,9 @@ import k01_manifest as K1
 import k02_ciscenje_i_podjela as K2
 import k04_stvarne_fotografije as K4
 import k07_evaluacija as E
+import k10_evaluacija_preporuka as K10
 import model as M
+import preporuke as P
 import slicnost as s
 
 TABLICE = c.REZULTATI / "tablice"
@@ -563,6 +565,33 @@ def postavke():
     postavi("postavke.omjer_inat", omjer(K4.UDJELI))
 
 
+def preporuke_postavke():
+    cinjenice = P.ucitaj_cinjenice()
+    po_vrsti = [sum(f["tema"] == v for f in cinjenice) for v in P.VRSTE]
+    postavi("prep.cinjenica", len(cinjenice))
+    postavi("prep.izvora", len({f["url"] for f in cinjenice}))
+    postavi("prep.opcih", sum(f["tema"] == P.OPCENITO for f in cinjenice))
+    postavi("prep.po_vrsti.od", min(po_vrsti))
+    postavi("prep.po_vrsti.do", max(po_vrsti))
+    postavi("prep.otrovnost", sum(P.je_otrovnost(f) for f in cinjenice))
+    postavi("prep.zamjenjuje", sum(bool(f.get("zamjenjuje")) for f in cinjenice))
+    for d in P.PREDLOSCI["dijelovi"]:
+        postavi(f"prep.najvise.{d['kljuc']}", d["najvise"])
+    postavi("prep.najvise_oznaka", P.PREDLOSCI["najvise_oznaka"])
+    postavi("prep.najvise_rijeci", K10.NAJVISE_RIJECI_RECENICE)
+    postavi("prep.najvise_znakova", P.NAJVISE_ZNAKOVA)
+    postavi("prep.vrsta", len(P.VRSTE))
+    postavi("prep.razvojnih", len(K10.razvojni()))
+    postavi("prep.ponavljanja", K10.PONAVLJANJA)
+    postavi("prep.ispitnih", len(K10.ispitni()))
+    postavi("prep.ispitnih_nepoznata", sum(sc["vrsta"] is None for sc in K10.ispitni()))
+    postavi("prep.ocjenjivanih", len(K10.ispitni()) * len(K10.OCJENJIVANE))
+    for stanje, p in K10.POUZDANOST.items():
+        postavi(f"prep.pouzdanost.{stanje}", dec(p, 2))
+    postavi("prep.inacica", rf"\texttt{{{K10.inacica()}}}")
+    postavi("prep.model", rf"\texttt{{{K10.model()}}}")
+
+
 def main():
     TABLICE.mkdir(exist_ok=True)
     SLIKE.mkdir(exist_ok=True)
@@ -574,6 +603,7 @@ def main():
     evaluacija()
     curenje()
     postavke()
+    preporuke_postavke()
     retci = [f"\\postavi{{{k}}}{{{v}}}" for k, v in sorted(brojke.items())]
     (c.REZULTATI / "brojke.tex").write_text(
         "% Stvara src/k11_izvoz.py; ne uređivati ručno.\n" + "\n".join(retci) + "\n", encoding="utf-8")

@@ -38,6 +38,17 @@ Ključ se čita samo u razvojnom načinu (`pnpm dev`) i ne ulazi u izgrađenu in
 Slike se ne nalaze u repozitoriju (veličina i licence skupova). Preuzimaju se u `data/raw/`; koja mapa kojeg
 skupa daje koju vrstu i oznaku zapisano je u `src/config.py`.
 
+**Licence i citiranje.** Uvjeti korištenja svakog skupa zapisani su u `src/config.py` (`LICENCE`) i navedeni u
+tablici skupova u radu (pogl. 3.1). Većina skupova objavljena je pod licencom CC BY 4.0 ili CC BY-SA 4.0, koje
+dopuštaju korištenje uz navođenje autora; CC BY-SA uz to traži da se izvedeni sadržaj dijeli pod istom licencom. Za
+*PlantVita Aloevera* licenca nije navedena, a za *Healthy and Wilted Houseplant* stranica skupa navodi samo „Data
+files © Original Authors“ (slike prikupljene s Google Images). Zato repozitorij ne sadrži slike, nego samo
+preslikavanje mapa u vrste i razrede i skripte koje iz preuzetih skupova stvaraju podatke. Tko koristi skupove,
+citira ih prema stranici svakog skupa (Mendeley Data s DOI-jem, Kaggle, GitHub); zapisi su u popisu literature rada.
+Autori skupa *Indoor Plant Disease* traže da se uz skup citira i njihov rad (Opu i sur., 2025,
+https://doi.org/10.1109/ICCIT68739.2025.11491324). Fotografije s iNaturalista preuzete su samo pod licencama CC0,
+CC BY i CC BY-SA; repozitorij sadrži samo njihove oznake (`oznake/`), ne fotografije.
+
 Potreban je [uv](https://docs.astral.sh/uv/):
 
 ```bash
